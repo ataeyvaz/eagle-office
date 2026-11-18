@@ -1,6 +1,6 @@
 # Eagle Office
 
-Türkçe, sade, **bilgisayarınızda çalışan** üç masaüstü uygulaması ve bunları tek pakette kuran kurulum betikleri.
+Türkçe, sade, **bilgisayarınızda çalışan** dört masaüstü uygulaması ve bunları tek pakette kuran kurulum betikleri.
 Belgeleriniz hiçbir sunucuya gönderilmez; telemetri, hesap ve bulut yapay zekâ yoktur. **Developed By Usta ve Ata**
 
 | Uygulama | Ne yapar | Depo |
@@ -8,8 +8,9 @@ Belgeleriniz hiçbir sunucuya gönderilmez; telemetri, hesap ve bulut yapay zek�
 | **Sözcük** | Türkçe kelime işlemci (yazım denetimi, sesle yazma, sesli okuma, çeviri) | [ataeyvaz/sozcuk](https://github.com/ataeyvaz/sozcuk) |
 | **Tabcel** | Türkçe hesap tablosu | [ataeyvaz/tabcel](https://github.com/ataeyvaz/tabcel) |
 | **EaglePDF** | Türkçe PDF görüntüleyici ve düzenleyici (OCR, dönüştürme, imza, filigran temizleme…) | [ataeyvaz/eaglepdf](https://github.com/ataeyvaz/eaglepdf) |
+| **EagleViewer** | Türkçe resim görüntüleyici (çok sayfalı TIFF, HEIC, düzenleme, OCR, kayıpsız JPEG) | henüz yayımlanmadı (yerel: `..\EagleViewer`) |
 
-Üç uygulama bu depoya **git alt modülü** (submodule) olarak bağlıdır: `sozcuk/`, `tabcel/`, `eaglepdf/`. Her biri kendi deposunda, kendi sürümüyle ve kendi lisansıyla geliştirilir; bu depo yalnızca onları bir araya getirir.
+Sözcük, Tabcel ve EaglePDF bu depoya **git alt modülü** (submodule) olarak bağlıdır: `sozcuk/`, `tabcel/`, `eaglepdf/`. EagleViewer'ın deposu henüz açılmadı; şimdilik masaüstündeki kardeş klasörden (`..\EagleViewer`) derlenir. Her biri kendi deposunda, kendi sürümüyle ve kendi lisansıyla geliştirilir; bu depo yalnızca onları bir araya getirir.
 
 ## Kurulum paketi (akıllı kurulum)
 
@@ -20,14 +21,14 @@ Belgeleriniz hiçbir sunucuya gönderilmez; telemetri, hesap ve bulut yapay zek�
 - Kurulu sürüm paketle aynı ya da daha yeniyse **dokunulmaz** (örn. yalnızca Sözcük ve Tabcel kuruluysa yalnızca EaglePDF kurulur).
 - Sürüm kaydı olmayan eski (1.1) kurulumlar varsayılan olarak korunur; isterseniz sihirbazda işaretleyip yeniden kurabilirsiniz.
 - Hepsi kurulu ve güncelse "yapılacak bir şey yok" der.
-- Sessiz kurulumda `/COMPONENTS=sozcuk,tabcel,eaglepdf` verilirse bu denetim atlanır, belirtilenler kurulur.
+- Sessiz kurulumda `/COMPONENTS=sozcuk,tabcel,eaglepdf,eagleviewer` verilirse bu denetim atlanır, belirtilenler kurulur.
 
 Kurulum dosyaları **Releases** bölümünden indirilir (depoya konmaz). İmzasız olduğu için ilk çalıştırmada Windows SmartScreen uyarısı çıkabilir: `kurulum/OKUBENI.txt` dosyasında adımlar var.
 
 ## Derleme (geliştirici)
 
-Gereken: Windows, Python 3.11, [Inno Setup 6](https://jrsoftware.org/isinfo.php). Önce üç uygulamanın PyInstaller çıktısı hazır olmalı
-(Sözcük ve Tabcel: `python -m PyInstaller <ad>.spec --noconfirm`; EaglePDF: `python yapi\paketle.py`).
+Gereken: Windows, Python 3.11, [Inno Setup 6](https://jrsoftware.org/isinfo.php). Önce dört uygulamanın PyInstaller çıktısı hazır olmalı
+(Sözcük ve Tabcel: `python -m PyInstaller <ad>.spec --noconfirm`; EaglePDF ve EagleViewer: `python yapi\paketle.py`).
 
 ```
 git clone --recurse-submodules https://github.com/ataeyvaz/eagle-office.git
@@ -35,7 +36,7 @@ python kurulum\derle.py            # tam derleme  -> dist\EagleOffice-<sürüm>-
 python kurulum\derle.py --hizli    # sıkıştırmasız deneme derlemesi
 ```
 
-`derle.py`, her uygulamanın sürümünü kendi `__version__` değerinden okur ve uygulamaları önce bu deponun alt modüllerinde, yoksa masaüstündeki kardeş klasörlerde (`..\sozcuk`, `..\tabcel`, `..\EaglePDF`) arar.
+`derle.py`, her uygulamanın sürümünü kendi `__version__` değerinden okur ve uygulamaları önce bu deponun alt modüllerinde, yoksa masaüstündeki kardeş klasörlerde (`..\sozcuk`, `..\tabcel`, `..\EaglePDF`, `..\EagleViewer`) arar.
 Alt modülleri güncel sürüme almak için: `git submodule update --remote`.
 
 ### Test

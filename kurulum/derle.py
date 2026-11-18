@@ -1,14 +1,15 @@
-"""Eagle Office kurulum paketini derler (Inno Setup). Sürümleri üç uygulamanın `__version__` değerinden okur.
+"""Eagle Office kurulum paketini derler (Inno Setup). Sürümleri dört uygulamanın `__version__` değerinden okur.
 
 Kullanım (depo kökünden):
     python kurulum\\derle.py            tam derleme (lzma2/max; dist\\EagleOffice-<sürüm>-kurulum.exe)
     python kurulum\\derle.py --hizli    sıkıştırmasız deneme derlemesi
-    python kurulum\\derle.py --test --sozcuk-dist D --tabcel-dist D --eaglepdf-dist D --cikis D
+    python kurulum\\derle.py --test --sozcuk-dist D --tabcel-dist D --eaglepdf-dist D --eagleviewer-dist D --cikis D
         ayrı AppId/kayıt anahtarıyla (gerçek kurulumu ezmez) ve verilen sahte klasörlerle derleme (testler kullanır)
 
-Uygulamalar şu sırayla aranır: bu deponun alt modülleri (`sozcuk/`, `tabcel/`, `eaglepdf/`), yoksa masaüstündeki kardeş klasörler
-(`..\\sozcuk`, `..\\tabcel`, `..\\EaglePDF`). Her uygulamanın PyInstaller çıktısı (`dist\\...`) ÖNCEDEN derlenmiş olmalıdır:
-Sözcük ve Tabcel için `python -m PyInstaller <ad>.spec --noconfirm`, EaglePDF için `python yapi\\paketle.py`.
+Uygulamalar şu sırayla aranır: bu deponun alt modülleri (`sozcuk/`, `tabcel/`, `eaglepdf/`, `eagleviewer/`), yoksa masaüstündeki
+kardeş klasörler (`..\\sozcuk`, `..\\tabcel`, `..\\EaglePDF`, `..\\EagleViewer`). Her uygulamanın PyInstaller çıktısı (`dist\\...`)
+ÖNCEDEN derlenmiş olmalıdır: Sözcük ve Tabcel için `python -m PyInstaller <ad>.spec --noconfirm`, EaglePDF ve EagleViewer için
+`python yapi\\paketle.py`.
 """
 from __future__ import annotations
 
@@ -28,6 +29,7 @@ UYGULAMALAR = {
     "Sozcuk": ("sozcuk", "sozcuk", "Sozcuk", "Sozcuk.exe"),
     "Tabcel": ("tabcel", "tabcel", "Tabcel", "Tabcel.exe"),
     "EaglePdf": ("eaglepdf", "eaglepdf", "EaglePDF", "EaglePDF.exe"),
+    "EagleViewer": ("eagleviewer", "eagleviewer", "EagleViewer", "EagleViewer.exe"),
 }
 
 
@@ -62,18 +64,22 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--hizli", action="store_true", help="sıkıştırmasız deneme derlemesi")
     ap.add_argument("--test", action="store_true", help="ayrı AppId ve kayıt anahtarı (/DTEST=1)")
-    ap.add_argument("--suite-surum", default="1.2", help="paket (Eagle Office) sürümü")
+    ap.add_argument("--suite-surum", default="1.3", help="paket (Eagle Office) sürümü")
     ap.add_argument("--sozcuk-dist")
     ap.add_argument("--tabcel-dist")
     ap.add_argument("--eaglepdf-dist")
+    ap.add_argument("--eagleviewer-dist")
     ap.add_argument("--sozcuk-surum")
     ap.add_argument("--tabcel-surum")
     ap.add_argument("--eaglepdf-surum")
+    ap.add_argument("--eagleviewer-surum")
     ap.add_argument("--cikis", help="çıktı klasörü (varsayılan: depo\\dist)")
     a = ap.parse_args()
 
-    verilen_dist = {"Sozcuk": a.sozcuk_dist, "Tabcel": a.tabcel_dist, "EaglePdf": a.eaglepdf_dist}
-    verilen_surum = {"Sozcuk": a.sozcuk_surum, "Tabcel": a.tabcel_surum, "EaglePdf": a.eaglepdf_surum}
+    verilen_dist = {"Sozcuk": a.sozcuk_dist, "Tabcel": a.tabcel_dist, "EaglePdf": a.eaglepdf_dist,
+                    "EagleViewer": a.eagleviewer_dist}
+    verilen_surum = {"Sozcuk": a.sozcuk_surum, "Tabcel": a.tabcel_surum, "EaglePdf": a.eaglepdf_surum,
+                     "EagleViewer": a.eagleviewer_surum}
     dist, surum = {}, {}
     for ad, (klasor, paket, dist_ad, exe) in UYGULAMALAR.items():
         kok = uygulama_klasoru(ad)

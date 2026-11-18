@@ -1,17 +1,17 @@
-﻿; Eagle Office kurulum paketi: Sözcük + Tabcel + EaglePDF tek kurulumda (Inno Setup 6.5+). AKILLI KURULUM (kullanıcı kararı, bkz. surec.md §5):
+﻿; Eagle Office kurulum paketi: Sözcük + Tabcel + EaglePDF + EagleViewer tek kurulumda (Inno Setup 6.5+). AKILLI KURULUM (kullanıcı kararı, bkz. surec.md §5):
 ;   - cihazda kurulu uygulamanın sürümü denetlenir; paketteki sürümden eski değilse DOKUNULMAZ,
 ;   - yalnızca kurulu OLMAYAN ya da paketten ESKİ uygulamalar varsayılan olarak seçilir ve kurulur,
 ;   - hepsi kurulu ve güncelse "yapılacak bir şey yok" der.
 ; Sürümler her uygulamanın kendi `__version__` değerinden gelir; derleme `derle.py` ile yapılır (sürümleri /D ile verir):
 ;   python kurulum\derle.py            (tam derleme)      |  --hizli  (sıkıştırmasız deneme)
-; ÖNCE üç PyInstaller çıktısı güncel olmalı: Sözcük (sozcuk\dist\Sozcuk), Tabcel (tabcel\dist\Tabcel), EaglePDF (eaglepdf\dist\EaglePDF) — alt modülde ya da masaüstündeki kardeş klasörde.
+; ÖNCE dört PyInstaller çıktısı güncel olmalı: Sözcük (sozcuk\dist\Sozcuk), Tabcel (tabcel\dist\Tabcel), EaglePDF (eaglepdf\dist\EaglePDF), EagleViewer (eagleviewer\dist\EagleViewer) — alt modülde ya da masaüstündeki kardeş klasörde.
 ; Kurulu sürüm kaydı: HKA\Software\Eagle Office\Surumler\<Uygulama> = sürüm (bu kurulumdan önceki 1.1 kurulumlarında YOK:
 ;   dosya varsa "kurulu, sürümü bilinmiyor" sayılır ve varsayılan olarak dokunulmaz; kullanıcı isterse işaretleyip yeniden kurar).
 ; /DTEST=1 : ayrı AppId + ayrı kayıt anahtarı (gerçek kurulumu ezmeden deneme için).
 
 #define SuiteName "Eagle Office"
 #ifndef SuiteVersion
-  #define SuiteVersion "1.2"
+  #define SuiteVersion "1.3"
 #endif
 #ifndef SozcukVersion
   #define SozcukVersion "1.5"
@@ -22,6 +22,9 @@
 #ifndef EaglePdfVersion
   #define EaglePdfVersion "0.1"
 #endif
+#ifndef EagleViewerVersion
+  #define EagleViewerVersion "0.1"
+#endif
 #define AppPublisher "Eagle Office"
 #define AppContact "mailto:ataeyvaz@gmail.com"
 #define SozcukName "Sözcük"
@@ -30,6 +33,8 @@
 #define TabcelExe "Tabcel.exe"
 #define EaglePdfName "EaglePDF"
 #define EaglePdfExe "EaglePDF.exe"
+#define EagleViewerName "EagleViewer"
+#define EagleViewerExe "EagleViewer.exe"
 #ifndef SozcukDist
   #define SozcukDist "..\..\sozcuk\dist\Sozcuk"
 #endif
@@ -38,6 +43,9 @@
 #endif
 #ifndef EaglePdfDist
   #define EaglePdfDist "..\..\EaglePDF\dist\EaglePDF"
+#endif
+#ifndef EagleViewerDist
+  #define EagleViewerDist "..\..\EagleViewer\dist\EagleViewer"
 #endif
 #ifndef CikisKlasoru
   #define CikisKlasoru "..\dist"
@@ -94,7 +102,7 @@ ArchiveExtraction=full
 Name: "turkish"; MessagesFile: "compiler:Languages\Turkish.isl"
 
 [Types]
-Name: "tam"; Description: "Eagle Office — tüm uygulamalar (Sözcük, Tabcel, EaglePDF)"
+Name: "tam"; Description: "Eagle Office — tüm uygulamalar (Sözcük, Tabcel, EaglePDF, EagleViewer)"
 Name: "ozel"; Description: "Özel kurulum (uygulamaları ve ek çeviri dillerini seçin)"; Flags: iscustom
 
 [Components]
@@ -113,11 +121,13 @@ Name: "sozcuk\diller\ar"; Description: "Türkçe ↔ Arapça"; Types: ozel
 Name: "sozcuk\diller\pt"; Description: "Türkçe ↔ Portekizce"; Types: ozel
 Name: "tabcel"; Description: "Tabcel — Türkçe hesap tablosu"; Types: tam ozel
 Name: "eaglepdf"; Description: "EaglePDF — Türkçe PDF görüntüleyici ve düzenleyici"; Types: tam ozel
+Name: "eagleviewer"; Description: "EagleViewer — Türkçe resim görüntüleyici (TIFF, HEIC, OCR)"; Types: tam ozel
 
 [Tasks]
 Name: "sozcukdesktop"; Description: "Masaüstünde Sözcük kısayolu oluştur"; GroupDescription: "Ek kısayollar:"; Components: sozcuk
 Name: "tabceldesktop"; Description: "Masaüstünde Tabcel kısayolu oluştur"; GroupDescription: "Ek kısayollar:"; Components: tabcel
 Name: "eaglepdfdesktop"; Description: "Masaüstünde EaglePDF kısayolu oluştur"; GroupDescription: "Ek kısayollar:"; Components: eaglepdf
+Name: "eagleviewerdesktop"; Description: "Masaüstünde EagleViewer kısayolu oluştur"; GroupDescription: "Ek kısayollar:"; Components: eagleviewer
 Name: "docxassoc"; Description: "Word belgelerini (.docx) Sözcük ile açmak için ilişkilendir"; \
     GroupDescription: "Dosya türleri:"; Components: sozcuk; Flags: unchecked
 Name: "xlsxassoc"; Description: "Excel çalışma kitaplarını (.xlsx) Tabcel ile açmak için ilişkilendir"; \
@@ -126,12 +136,15 @@ Name: "csvassoc"; Description: "CSV dosyalarını (.csv) Tabcel ile açmak için
     GroupDescription: "Dosya türleri:"; Components: tabcel; Flags: unchecked
 Name: "pdfassoc"; Description: "PDF dosyalarını (.pdf) EaglePDF ile açmak için ilişkilendir"; \
     GroupDescription: "Dosya türleri:"; Components: eaglepdf; Flags: unchecked
+Name: "resimassoc"; Description: "Resimleri (.jpg, .png, .gif, .bmp, .tif, .webp, .heic) EagleViewer ile açmak için ilişkilendir"; \
+    GroupDescription: "Dosya türleri:"; Components: eagleviewer; Flags: unchecked
 
 [InstallDelete]
 ; yalnızca YENİDEN KURULAN uygulamanın eski dosyaları temizlenir; seçilmeyen (güncel) uygulamalara dokunulmaz
 Type: filesandordirs; Name: "{app}\Sözcük\_internal"; Components: sozcuk
 Type: filesandordirs; Name: "{app}\Tabcel\_internal"; Components: tabcel
 Type: filesandordirs; Name: "{app}\EaglePDF\_internal"; Components: eaglepdf
+Type: filesandordirs; Name: "{app}\EagleViewer\_internal"; Components: eagleviewer
 
 [Files]
 Source: "{#Gorsel}\eagle-office.ico"; DestDir: "{app}"; Flags: ignoreversion
@@ -143,6 +156,9 @@ Source: "{#TabcelDist}\_internal\*"; DestDir: "{app}\Tabcel\_internal"; Componen
     Flags: ignoreversion recursesubdirs createallsubdirs
 ; EaglePDF: onedir (PySide6 LGPL yeniden bağlama hakkı için _internal klasörü korunur) + lisans dosyaları + AGPL kaynak zip
 Source: "{#EaglePdfDist}\*"; DestDir: "{app}\EaglePDF"; Components: eaglepdf; \
+    Flags: ignoreversion recursesubdirs createallsubdirs
+; EagleViewer: onedir (PySide6 LGPL) + lisans dosyaları
+Source: "{#EagleViewerDist}\*"; DestDir: "{app}\EagleViewer"; Components: eagleviewer; \
     Flags: ignoreversion recursesubdirs createallsubdirs
 ; Ek çeviri dilleri (yalnızca seçilirse indirilir). DestName ".zip" olmalı: arşiv türü uzantıdan tanınıyor
 Source: "https://argos-net.com/v1/translate-en_de-1_3.argosmodel"; DestDir: "{app}\Sözcük\diller"; \
@@ -216,10 +232,12 @@ Source: "https://argos-net.com/v1/translate-pt_en-1_9.argosmodel"; DestDir: "{ap
 Name: "{group}\{#SozcukName}"; Filename: "{app}\Sözcük\{#SozcukExe}"; Components: sozcuk
 Name: "{group}\{#TabcelName}"; Filename: "{app}\Tabcel\{#TabcelExe}"; Components: tabcel
 Name: "{group}\{#EaglePdfName}"; Filename: "{app}\EaglePDF\{#EaglePdfExe}"; Components: eaglepdf
+Name: "{group}\{#EagleViewerName}"; Filename: "{app}\EagleViewer\{#EagleViewerExe}"; Components: eagleviewer
 Name: "{group}\{#SuiteName} Kaldır"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#SozcukName}"; Filename: "{app}\Sözcük\{#SozcukExe}"; Tasks: sozcukdesktop
 Name: "{autodesktop}\{#TabcelName}"; Filename: "{app}\Tabcel\{#TabcelExe}"; Tasks: tabceldesktop
 Name: "{autodesktop}\{#EaglePdfName}"; Filename: "{app}\EaglePDF\{#EaglePdfExe}"; Tasks: eaglepdfdesktop
+Name: "{autodesktop}\{#EagleViewerName}"; Filename: "{app}\EagleViewer\{#EagleViewerExe}"; Tasks: eagleviewerdesktop
 
 [Registry]
 ; --- kurulu sürüm kayıtları (akıllı kurulum bunlara bakar)
@@ -231,6 +249,8 @@ Root: HKA; Subkey: "{#KayitKok}\Surumler"; ValueType: string; ValueName: "Tabcel
     Components: tabcel; Flags: uninsdeletevalue
 Root: HKA; Subkey: "{#KayitKok}\Surumler"; ValueType: string; ValueName: "EaglePDF"; ValueData: "{#EaglePdfVersion}"; \
     Components: eaglepdf; Flags: uninsdeletevalue
+Root: HKA; Subkey: "{#KayitKok}\Surumler"; ValueType: string; ValueName: "EagleViewer"; ValueData: "{#EagleViewerVersion}"; \
+    Components: eagleviewer; Flags: uninsdeletevalue
 ; --- Sözcük: "Birlikte aç" listesinde görünsün
 Root: HKA; Subkey: "Software\Classes\Applications\{#SozcukExe}\shell\open\command"; \
     ValueType: string; ValueName: ""; ValueData: """{app}\Sözcük\{#SozcukExe}"" ""%1"""; \
@@ -287,6 +307,59 @@ Root: HKA; Subkey: "Software\Classes\EaglePDF.PDF\DefaultIcon"; ValueType: strin
     ValueData: "{app}\EaglePDF\{#EaglePdfExe},0"; Tasks: pdfassoc
 Root: HKA; Subkey: "Software\Classes\EaglePDF.PDF\shell\open\command"; ValueType: string; ValueName: ""; \
     ValueData: """{app}\EaglePDF\{#EaglePdfExe}"" ""%1"""; Tasks: pdfassoc
+; --- EagleViewer: "Birlikte aç" listesinde görünsün; isteğe bağlı (varsayılan kapalı) resim ilişkilendirmesi
+Root: HKA; Subkey: "Software\Classes\Applications\{#EagleViewerExe}"; ValueType: string; \
+    ValueName: "FriendlyAppName"; ValueData: "{#EagleViewerName}"; Components: eagleviewer; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\Applications\{#EagleViewerExe}\shell\open\command"; \
+    ValueType: string; ValueName: ""; ValueData: """{app}\EagleViewer\{#EagleViewerExe}"" ""%1"""; Components: eagleviewer
+Root: HKA; Subkey: "Software\Classes\Applications\{#EagleViewerExe}\SupportedTypes"; \
+    ValueType: string; ValueName: ".jpg"; ValueData: ""; Components: eagleviewer
+Root: HKA; Subkey: "Software\Classes\Applications\{#EagleViewerExe}\SupportedTypes"; \
+    ValueType: string; ValueName: ".jpeg"; ValueData: ""; Components: eagleviewer
+Root: HKA; Subkey: "Software\Classes\Applications\{#EagleViewerExe}\SupportedTypes"; \
+    ValueType: string; ValueName: ".png"; ValueData: ""; Components: eagleviewer
+Root: HKA; Subkey: "Software\Classes\Applications\{#EagleViewerExe}\SupportedTypes"; \
+    ValueType: string; ValueName: ".gif"; ValueData: ""; Components: eagleviewer
+Root: HKA; Subkey: "Software\Classes\Applications\{#EagleViewerExe}\SupportedTypes"; \
+    ValueType: string; ValueName: ".bmp"; ValueData: ""; Components: eagleviewer
+Root: HKA; Subkey: "Software\Classes\Applications\{#EagleViewerExe}\SupportedTypes"; \
+    ValueType: string; ValueName: ".tif"; ValueData: ""; Components: eagleviewer
+Root: HKA; Subkey: "Software\Classes\Applications\{#EagleViewerExe}\SupportedTypes"; \
+    ValueType: string; ValueName: ".tiff"; ValueData: ""; Components: eagleviewer
+Root: HKA; Subkey: "Software\Classes\Applications\{#EagleViewerExe}\SupportedTypes"; \
+    ValueType: string; ValueName: ".webp"; ValueData: ""; Components: eagleviewer
+Root: HKA; Subkey: "Software\Classes\Applications\{#EagleViewerExe}\SupportedTypes"; \
+    ValueType: string; ValueName: ".heic"; ValueData: ""; Components: eagleviewer
+Root: HKA; Subkey: "Software\Classes\Applications\{#EagleViewerExe}\SupportedTypes"; \
+    ValueType: string; ValueName: ".heif"; ValueData: ""; Components: eagleviewer
+Root: HKA; Subkey: "Software\Classes\Applications\{#EagleViewerExe}\SupportedTypes"; \
+    ValueType: string; ValueName: ".ico"; ValueData: ""; Components: eagleviewer
+Root: HKA; Subkey: "Software\Classes\.jpg\OpenWithProgids"; ValueType: string; \
+    ValueName: "EagleViewer.Resim"; ValueData: ""; Tasks: resimassoc; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.jpeg\OpenWithProgids"; ValueType: string; \
+    ValueName: "EagleViewer.Resim"; ValueData: ""; Tasks: resimassoc; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.png\OpenWithProgids"; ValueType: string; \
+    ValueName: "EagleViewer.Resim"; ValueData: ""; Tasks: resimassoc; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.gif\OpenWithProgids"; ValueType: string; \
+    ValueName: "EagleViewer.Resim"; ValueData: ""; Tasks: resimassoc; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.bmp\OpenWithProgids"; ValueType: string; \
+    ValueName: "EagleViewer.Resim"; ValueData: ""; Tasks: resimassoc; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.tif\OpenWithProgids"; ValueType: string; \
+    ValueName: "EagleViewer.Resim"; ValueData: ""; Tasks: resimassoc; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.tiff\OpenWithProgids"; ValueType: string; \
+    ValueName: "EagleViewer.Resim"; ValueData: ""; Tasks: resimassoc; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.webp\OpenWithProgids"; ValueType: string; \
+    ValueName: "EagleViewer.Resim"; ValueData: ""; Tasks: resimassoc; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.heic\OpenWithProgids"; ValueType: string; \
+    ValueName: "EagleViewer.Resim"; ValueData: ""; Tasks: resimassoc; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\.heif\OpenWithProgids"; ValueType: string; \
+    ValueName: "EagleViewer.Resim"; ValueData: ""; Tasks: resimassoc; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\EagleViewer.Resim"; ValueType: string; ValueName: ""; \
+    ValueData: "Resim ({#EagleViewerName})"; Tasks: resimassoc; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\EagleViewer.Resim\DefaultIcon"; ValueType: string; ValueName: ""; \
+    ValueData: "{app}\EagleViewer\{#EagleViewerExe},0"; Tasks: resimassoc
+Root: HKA; Subkey: "Software\Classes\EagleViewer.Resim\shell\open\command"; ValueType: string; ValueName: ""; \
+    ValueData: """{app}\EagleViewer\{#EagleViewerExe}"" ""%1"""; Tasks: resimassoc
 
 [Run]
 Filename: "{app}\Sözcük\{#SozcukExe}"; Description: "Sözcük'ü şimdi çalıştır"; Components: sozcuk; \
@@ -295,12 +368,15 @@ Filename: "{app}\Tabcel\{#TabcelExe}"; Description: "Tabcel'i şimdi çalıştı
     Flags: nowait postinstall skipifsilent unchecked
 Filename: "{app}\EaglePDF\{#EaglePdfExe}"; Description: "EaglePDF'i şimdi çalıştır"; Components: eaglepdf; \
     Flags: nowait postinstall skipifsilent
+Filename: "{app}\EagleViewer\{#EagleViewerExe}"; Description: "EagleViewer'ı şimdi çalıştır"; Components: eagleviewer; \
+    Flags: nowait postinstall skipifsilent unchecked
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{app}\Sözcük\_internal"
 Type: filesandordirs; Name: "{app}\Sözcük\diller"
 Type: filesandordirs; Name: "{app}\Tabcel\_internal"
 Type: filesandordirs; Name: "{app}\EaglePDF\_internal"
+Type: filesandordirs; Name: "{app}\EagleViewer\_internal"
 
 [Code]
 const
@@ -387,8 +463,10 @@ begin
     Result := UygulamaDurumu('Sozcuk', 'Sözcük', '{#SozcukExe}', '{#SozcukVersion}')
   else if Bilesen = 'tabcel' then
     Result := UygulamaDurumu('Tabcel', 'Tabcel', '{#TabcelExe}', '{#TabcelVersion}')
+  else if Bilesen = 'eaglepdf' then
+    Result := UygulamaDurumu('EaglePDF', 'EaglePDF', '{#EaglePdfExe}', '{#EaglePdfVersion}')
   else
-    Result := UygulamaDurumu('EaglePDF', 'EaglePDF', '{#EaglePdfExe}', '{#EaglePdfVersion}');
+    Result := UygulamaDurumu('EagleViewer', 'EagleViewer', '{#EagleViewerExe}', '{#EagleViewerVersion}');
 end;
 
 function KomutSatirindaBilesenVar(): Boolean;
@@ -419,11 +497,12 @@ begin
   if GerekliMi('sozcuk') then Liste := Liste + ',sozcuk' else Liste := Liste + ',!sozcuk';
   if GerekliMi('tabcel') then Liste := Liste + ',tabcel' else Liste := Liste + ',!tabcel';
   if GerekliMi('eaglepdf') then Liste := Liste + ',eaglepdf' else Liste := Liste + ',!eaglepdf';
+  if GerekliMi('eagleviewer') then Liste := Liste + ',eagleviewer' else Liste := Liste + ',!eagleviewer';
   Delete(Liste, 1, 1);
   WizardSelectComponents(Liste);
   Log('Akilli kurulum varsayilan secim: ' + Liste +
       ' (durumlar sozcuk=' + IntToStr(Durum('sozcuk')) + ' tabcel=' + IntToStr(Durum('tabcel')) +
-      ' eaglepdf=' + IntToStr(Durum('eaglepdf')) + ')');
+      ' eaglepdf=' + IntToStr(Durum('eaglepdf')) + ' eagleviewer=' + IntToStr(Durum('eagleviewer')) + ')');
 end;
 
 function DurumMetni(const Bilesen, PaketSurumu: String; Kayit: String): String;
@@ -450,7 +529,9 @@ begin
     else if Pos('Tabcel —', Baslik) = 1 then
       WizardForm.ComponentsList.ItemCaption[I] := Baslik + DurumMetni('tabcel', '{#TabcelVersion}', KayitliSurum('Tabcel'))
     else if Pos('EaglePDF —', Baslik) = 1 then
-      WizardForm.ComponentsList.ItemCaption[I] := Baslik + DurumMetni('eaglepdf', '{#EaglePdfVersion}', KayitliSurum('EaglePDF'));
+      WizardForm.ComponentsList.ItemCaption[I] := Baslik + DurumMetni('eaglepdf', '{#EaglePdfVersion}', KayitliSurum('EaglePDF'))
+    else if Pos('EagleViewer —', Baslik) = 1 then
+      WizardForm.ComponentsList.ItemCaption[I] := Baslik + DurumMetni('eagleviewer', '{#EagleViewerVersion}', KayitliSurum('EagleViewer'));
   end;
 end;
 
@@ -458,7 +539,8 @@ procedure InitializeWizard();
 begin
   VarsayilanSecimiUygula();
   // Her şey kurulu ve güncelse yapılacak bir şey yok
-  if (not KomutSatirindaBilesenVar()) and (not GerekliMi('sozcuk')) and (not GerekliMi('tabcel')) and (not GerekliMi('eaglepdf')) then
+  if (not KomutSatirindaBilesenVar()) and (not GerekliMi('sozcuk')) and (not GerekliMi('tabcel')) and (not GerekliMi('eaglepdf'))
+     and (not GerekliMi('eagleviewer')) then
   begin
     if WizardSilent then
     begin
@@ -490,9 +572,9 @@ begin
   Result := True;
   if CurPageID = wpSelectComponents then
     if (not WizardIsComponentSelected('sozcuk')) and (not WizardIsComponentSelected('tabcel')) and
-       (not WizardIsComponentSelected('eaglepdf')) then
+       (not WizardIsComponentSelected('eaglepdf')) and (not WizardIsComponentSelected('eagleviewer')) then
     begin
-      MsgBox('Kurmak için en az bir uygulama seçmelisiniz (Sözcük, Tabcel ya da EaglePDF). ' +
+      MsgBox('Kurmak için en az bir uygulama seçmelisiniz (Sözcük, Tabcel, EaglePDF ya da EagleViewer). ' +
              'Vazgeçtiyseniz İptal''e basabilirsiniz.', mbInformation, MB_OK);
       Result := False;
     end;

@@ -20,9 +20,10 @@ pytestmark = pytest.mark.skipif(not ISCC or sys.platform != "win32", reason="Inn
 
 
 def sahte_dist(kok: Path, isaret: str) -> dict:
-    """Üç uygulamanın sahte paket klasörleri; `_internal\\veri.txt` içeriği hangi paketten geldiğini gösterir."""
+    """Dört uygulamanın sahte paket klasörleri; `_internal\\veri.txt` içeriği hangi paketten geldiğini gösterir."""
     yollar = {}
-    for ad, exe in (("Sozcuk", "Sozcuk.exe"), ("Tabcel", "Tabcel.exe"), ("EaglePDF", "EaglePDF.exe")):
+    for ad, exe in (("Sozcuk", "Sozcuk.exe"), ("Tabcel", "Tabcel.exe"), ("EaglePDF", "EaglePDF.exe"),
+                    ("EagleViewer", "EagleViewer.exe")):
         d = kok / ad
         (d / "_internal").mkdir(parents=True)
         (d / exe).write_bytes(Path(EXE).read_bytes())
@@ -31,12 +32,14 @@ def sahte_dist(kok: Path, isaret: str) -> dict:
     return yollar
 
 
-def derle(tmp: Path, ad: str, isaret: str, sozcuk="1.5", tabcel="0.1", eaglepdf="0.1") -> Path:
+def derle(tmp: Path, ad: str, isaret: str, sozcuk="1.5", tabcel="0.1", eaglepdf="0.1", eagleviewer="0.1") -> Path:
     d = sahte_dist(tmp / f"dist_{ad}", isaret)
     cikis = tmp / f"cikis_{ad}"
     r = subprocess.run([sys.executable, str(DERLE), "--hizli", "--test", "--sozcuk-dist", str(d["Sozcuk"]),
-                        "--tabcel-dist", str(d["Tabcel"]), "--eaglepdf-dist", str(d["EaglePDF"]), "--cikis", str(cikis),
-                        "--sozcuk-surum", sozcuk, "--tabcel-surum", tabcel, "--eaglepdf-surum", eaglepdf],
+                        "--tabcel-dist", str(d["Tabcel"]), "--eaglepdf-dist", str(d["EaglePDF"]),
+                        "--eagleviewer-dist", str(d["EagleViewer"]), "--cikis", str(cikis),
+                        "--sozcuk-surum", sozcuk, "--tabcel-surum", tabcel, "--eaglepdf-surum", eaglepdf,
+                        "--eagleviewer-surum", eagleviewer],
                        capture_output=True, timeout=300)
     assert r.returncode == 0, r.stdout.decode("cp1254", "replace")[-1500:]
     return next(cikis.glob("*.exe"))
@@ -49,6 +52,7 @@ def paketler(tmp_path_factory):
         "ilk": derle(t, "ilk", "v1"),                          # Sözcük 1.5, Tabcel 0.1, EaglePDF 0.1
         "ayni": derle(t, "ayni", "v2"),                        # aynı sürümler, içerik farklı (dokunulursa fark edilir)
         "tabcel_yeni": derle(t, "tabcel", "v2", tabcel="0.2"),  # yalnızca Tabcel daha yeni
+        "viewer_yeni": derle(t, "viewer", "v3", eagleviewer="0.2"),  # yalnızca EagleViewer daha yeni
     }
 
 
@@ -91,16 +95,17 @@ def kur(tmp_path):
     k.kaldir()
 
 
-def test_temiz_bilgisayara_uc_uygulama_kurulur_ve_surumler_kaydedilir(paketler, kur):
+def test_temiz_bilgisayara_dort_uygulama_kurulur_ve_surumler_kaydedilir(paketler, kur):
     kur.calistir(paketler["ilk"])
-    assert [kur.veri(a) for a in ("Sozcuk", "Tabcel", "EaglePDF")] == ["v1", "v1", "v1"]
-    assert (kur.surum("Sozcuk"), kur.surum("Tabcel"), kur.surum("EaglePDF")) == ("1.5", "0.1", "0.1")
+    assert [kur.veri(a) for a in ("Sozcuk", "Tabcel", "EaglePDF", "EagleViewer")] == ["v1"] * 4
+    assert [kur.surum(a) for a in ("Sozcuk", "Tabcel", "EaglePDF", "EagleViewer")] == ["1.5", "0.1", "0.1", "0.1"]
+    assert (kur.dizin / "EagleViewer" / "EagleViewer.exe").is_file()
 
 
 def test_hepsi_guncelse_hicbir_seye_dokunulmaz(paketler, kur):
     kur.calistir(paketler["ilk"])
     kur.calistir(paketler["ayni"])   # sürümler aynı: güncelleme yok
-    assert [kur.veri(a) for a in ("Sozcuk", "Tabcel", "EaglePDF")] == ["v1", "v1", "v1"]   # v2 yazılmadı
+    assert [kur.veri(a) for a in ("Sozcuk", "Tabcel", "EaglePDF", "EagleViewer")] == ["v1"] * 4   # v2 yazılmadı
 
 
 def test_yalniz_yeni_surumlu_uygulama_guncellenir(paketler, kur):
@@ -132,3 +137,37 @@ def test_acikca_istenen_bilesen_yeniden_kurulur_digerleri_silinmez(paketler, kur
     kur.calistir(paketler["ayni"], "/COMPONENTS=eaglepdf")   # kullanıcı yalnızca bunu seçti
     assert kur.veri("EaglePDF") == "v2"
     assert kur.veri("Sozcuk") == "v1" and kur.veri("Tabcel") == "v1"   # seçilmeyenler korunur (silinmez)
+
+
+def test_mevcut_uc_uygulamaya_eagleviewer_eklenir(paketler, kur):
+    """1.2 paketiyle kurulmuş makine (EagleViewer yok): yeni paket yalnızca EagleViewer'ı kurar."""
+    kur.calistir(paketler["ilk"], "/COMPONENTS=sozcuk,tabcel,eaglepdf")
+    assert kur.veri("EagleViewer") is None
+    kur.calistir(paketler["ayni"])
+    assert kur.veri("EagleViewer") == "v2" and kur.surum("EagleViewer") == "0.1"
+    assert [kur.veri(a) for a in ("Sozcuk", "Tabcel", "EaglePDF")] == ["v1"] * 3
+
+
+def test_yalniz_eagleviewer_guncellenir(paketler, kur):
+    kur.calistir(paketler["ilk"])
+    kur.calistir(paketler["viewer_yeni"])
+    assert kur.veri("EagleViewer") == "v3" and kur.surum("EagleViewer") == "0.2"
+    assert [kur.veri(a) for a in ("Sozcuk", "Tabcel", "EaglePDF")] == ["v1"] * 3
+
+
+def test_resim_iliskilendirmesi_varsayilan_kapali_istenirse_acik(paketler, kur):
+    def progid_var(uzanti):
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, rf"Software\Classes\{uzanti}\OpenWithProgids") as k:
+                winreg.QueryValueEx(k, "EagleViewer.Resim")
+                return True
+        except OSError:
+            return False
+    onceki = progid_var(".jpg")   # makinede gerçek kurulumdan kalmış olabilir: yalnızca değişime bakılır
+    kur.calistir(paketler["ilk"])
+    assert progid_var(".jpg") == onceki
+    with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Classes\Applications\EagleViewer.exe\SupportedTypes") as k:
+        assert winreg.QueryValueEx(k, ".heic")[1] == winreg.REG_SZ   # "Birlikte aç" listesi her zaman
+    kur.kaldir()
+    kur.calistir(paketler["ilk"], "/TASKS=resimassoc")
+    assert progid_var(".jpg") and progid_var(".heic")

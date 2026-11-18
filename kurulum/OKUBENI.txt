@@ -1,7 +1,8 @@
 EAGLE OFFICE 1.2 - KURULUM NOTU
 ================================
 
-Eagle Office; Sözcük (kelime işlemci), Tabcel (e-tablo) ve EaglePDF (PDF görüntüleyici/düzenleyici) uygulamalarını tek kurulumda sunar.
+Eagle Office; Sözcük (kelime işlemci), Tabcel (e-tablo), EaglePDF (PDF görüntüleyici/düzenleyici) ve EagleViewer
+(resim görüntüleyici) uygulamalarını tek kurulumda sunar.
 Her şey bilgisayarınızda çalışır; belgeleriniz hiçbir sunucuya gönderilmez.
 
 KURULUM
@@ -38,7 +39,7 @@ AKILLI KURULUM
 --------------
 Bilgisayarda zaten kurulu bir uygulamanın sürümü paketteki sürümden eski değilse o uygulama yeniden kurulmaz.
 Örneğin yalnızca Sözcük ve Tabcel kuruluysa yalnızca EaglePDF kurulur. Hepsi güncelse kurulum "yapılacak bir şey yok" der.
-Ağ yöneticileri için: /COMPONENTS=sozcuk,tabcel,eaglepdf verilirse bu denetim atlanır, belirtilenler kurulur.
+Ağ yöneticileri için: /COMPONENTS=sozcuk,tabcel,eaglepdf,eagleviewer verilirse bu denetim atlanır, belirtilenler kurulur.
 
 ESKİ SÜRÜM
 ----------
