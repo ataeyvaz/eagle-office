@@ -1,0 +1,91 @@
+# Eagle Office (kurulum paketi) — süreç ve durum (2026-11-21)
+
+Bu depo dört uygulamayı tek kurulumda toplar: **Sözcük** (kelime işlemci), **Tabcel** (hesap tablosu), **EaglePDF**,
+**EagleViewer** (resim görüntüleyici). Uygulamalar alt modül (`sozcuk/`, `tabcel/`, `eaglepdf/`, `eagleviewer/`);
+her birinin kendi `surec.md`'si vardır. Bu dosya: paket durumu ve **uygulamalar arası** işler.
+
+## 1. Neredeyiz
+| Sürüm | İçerik | Durum |
+|---|---|---|
+| **1.5.1** (2026-11-21) | Sözcük 1.5 · Tabcel **0.2.1** · EaglePDF 0.2 · EagleViewer 0.3.1 | ✅ derlendi ve bu bilgisayara kuruldu; kullanıcı arkadaşına test için gönderecek |
+| 1.5 | Tabcel 0.2 (şekiller/belirtme çizgileri, kamera resmi, resim yapıştır/değiştir, dikey yazı, zengin metin, üst bilgi, Excel ölçüleri) | yerini 1.5.1 aldı |
+| 1.4.1 | EagleViewer 0.3.1 (dev TIFF önizlemesi) | |
+| 1.4 | EagleViewer 0.3 (GIF stüdyosu) | |
+
+Kurulum dosyası: `dist\EagleOffice-1.5.1-kurulum.exe` (≈ 579 MB). Son commit: `7ed23c6`.
+
+## 2. Sıradaki işler
+1. **Arkadaş testi (1.5.1):** gelen geri bildirim. Özellikle Tabcel ile GABİM rapor taslağı akışı (kroki değiştir, E:1… kutuları
+   taşı/yazı değiştir, %'li hücrelere giriş, kamera tablosu), Excel'de açınca fark var mı.
+2. **Eagle köprüsü (uygulamalar arası çağırma) — §8'deki öneri;** kullanıcı: "not et, daha sonra başlarız" (2026-11-21).
+3. Tabcel: tam test paketi (≈5300) makine boşken (`araclar\test_parcali.py`); bellek yüzünden hiç koşturulamadı.
+
+## 3. Çalışma sistemi
+1. Uygulamada değişiklik → kendi deposunda test + commit (kullanıcı onaylı işlerde her adımda yerel commit; **push yok**,
+   GitHub hesabı askıda).
+2. Uygulamanın `__version__`'ı yükseltilir (akıllı kurulum yalnız sürümü eski olanı günceller).
+3. Uygulama PyInstaller ile derlenir (Tabcel: `.venv\Scripts\python -m PyInstaller tabcel.spec --noconfirm`).
+4. Alt modül yerel depodan güncellenir: `cd tabcel && git fetch <yerel depo> main && git checkout FETCH_HEAD`.
+5. `kurulum\derle.py` (`--suite-surum` varsayılanı + `eagle-office.iss` `SuiteVersion` yükseltilir; gerekirse `--tabcel-dist`).
+6. Sessiz kurulum: `EagleOffice-x-kurulum.exe /SILENT /SUPPRESSMSGBOXES /NORESTART /LOG=...`; kurulu exe ile duman testi.
+
+## 4. Kararlar (tarihli)
+- 2026-11-21: Tabcel 0.2 → 0.2.1 ve paket 1.5.1 (Excel otomatik yüzde girişi, canlı kamera resmi).
+- 2026-11-21: Uygulamalar arası çağırma ("Eagle köprüsü") yapılacak; ayrıntı §8; başlangıç daha sonra.
+
+## 5. Açık sorular / bekleyenler
+- Sözcük'ün kayıt defterinde sürüm satırı yok (eski bağımsız kurulumdan) → akıllı kurulum "durum 3 = bilinmiyor" sayıp
+  sessiz kipte seçmiyor. Sözcük güncellenecekse `/COMPONENTS="sozcuk"` ile kurulmalı (bir kez kurulunca kayıt yazılır).
+
+## 6. Araçlar ve komutlar
+| Ne | Komut / yer |
+|---|---|
+| Kurulum derle | `..\EagleViewer\.venv\Scripts\python.exe kurulum\derle.py [--tabcel-dist ..\tabcel\dist\Tabcel]` |
+| Yalnız bir bileşeni kur | `EagleOffice-x-kurulum.exe /SILENT /COMPONENTS="tabcel"` |
+| Kurulu sürümler | `HKLM\Software\Eagle Office\Surumler` |
+
+## 7. Bilinen sorunlar ve tuzaklar
+- Akıllı kurulum, hiçbir bileşen "kurulu değil/eski" değilse sessiz kipte "yapılacak bir şey yok" diye çıkar (çıkış 1);
+  `/COMPONENTS=` verilirse bu denetim atlanır.
+- Kurulum imzasız: başka bilgisayarda Windows SmartScreen "Windows bilgisayarınızı korudu" diyebilir → **Ek bilgi → Yine de çalıştır**.
+
+## 8. Öneri: Eagle köprüsü — uygulamalar arası içerik aktarma, taşıma, düzenleme (2026-11-21)
+Kullanıcı isteği: "Eagle Office içinde içerik aktarma, taşıma ve düzenleme gibi birçok özellik için çağırma özelliği".
+Amaç: dört uygulama ayrı programlar değil, birbirini çağıran bir paket gibi çalışsın (Office'teki "Gönder", "Birlikte aç",
+gömülü nesneyi kaynak programında düzenleme). **Her şey yerel; ağ/bulut yok** (Tabcel kural 6 korunur).
+
+### 8.1 Kullanım senaryoları (kullanıcının rapor işi üzerinden)
+| Nerede | Komut | Sonuç |
+|---|---|---|
+| Tabcel, resme sağ tık | **EagleViewer'da Düzenle** | Resim EagleViewer'da açılır (kırp, döndür, yazı ekle); kaydedince Tabcel'deki resim kendiliğinden güncellenir, z sırası korunur (belirtme çizgileri üstte), tek geri al adımı |
+| Tabcel, seçili aralık | **Sözcük'e Gönder** | Tablo biçimiyle Sözcük belgesine eklenir |
+| Tabcel / Sözcük | **PDF olarak EaglePDF'te aç** | Çıktı doğrudan EaglePDF'te (birleştir, imzala, sayfa ekle) |
+| EagleViewer, fotoğraf | **Tabcel'e Gönder** | Açık kitabın etkin hücresine resim olarak (Gayrimenkul Resimleri sayfası gibi) |
+| EagleViewer, fotoğraf | **Sözcük'e Gönder** | Belgeye resim olarak |
+| EaglePDF, sayfa | **Sayfayı resim olarak Tabcel'e / Sözcük'e gönder** | Taranmış tapu/belge ekran alıntısız aktarılır |
+| Her uygulama | **Ctrl+Shift+P komut çubuğu** | "kroki", "pdf", "tabloyu gönder" yazınca paketteki ilgili komutlar |
+
+### 8.2 Mimari önerisi
+1. **Ortak `eagle_kopru` modülü** (tek kaynak, her uygulamaya kopyalanır/alt modül; sürümü tutulur): her uygulama açıkken
+   yerel bir kanal dinler (`QLocalServer`; EagleViewer'ın "tek örnek" özelliği aynı yolu kullanıyor — temel hazır).
+   Uygulama kapalıysa köprü onu başlatır ve mesajı iletir.
+2. **Mesajlar** (JSON): `ac` (dosya aç), `ekle` (içerik ekle), `duzenle` (düzenle ve geri ver), `durum` (açık mı, hangi belge).
+   İçerik geçici dosyayla taşınır: resim PNG, tablo HTML/.xlsx, belge PDF. Geçici dosyalar iş bitince silinir.
+3. **"Düzenle ve geri getir":** çağıran içeriği geçici dosyaya yazar → hedef uygulamada açar → hedef kaydedince (dosya
+   izleme ya da `kaydedildi` mesajı) çağıran içeriği yerinde değiştirir, tek geri al adımı. Tabcel'deki "Resmi Değiştir"in
+   otomatik hali.
+4. **Bulma:** kurulum uygulama yollarını `HKLM\Software\Eagle Office` altına yazar; köprü buradan okur. Uygulama kurulu
+   değilse ilgili menü görünmez (kurulum isteğe bağlı bileşenli).
+5. **Kurallar:** ağ yok; Qt'siz çekirdek kuralları korunur (köprü yalnız arayüz katmanında); kullanıcı belgesi onaysız
+   değiştirilmez (geri getirilen içerik tek geri al adımı).
+
+### 8.3 Önerilen sıra
+| Aşama | İçerik | Neden |
+|---|---|---|
+| K1 | Köprü altyapısı + **Tabcel → EagleViewer'da Düzenle** (kroki) | En sık iş; altyapıyı gerçek işle sınar |
+| K2 | EagleViewer → Tabcel'e / Sözcük'e Gönder | Gayrimenkul fotoğrafları |
+| K3 | PDF'i EaglePDF'te aç (Tabcel, Sözcük) | Rapor çıktısı |
+| K4 | Tablo → Sözcük'e Gönder | Biçim dönüşümü en çok iş |
+| K5 | Ortak komut çubuğu (Ctrl+Shift+P) | Her şey hazır olunca tek yerden çağırma |
+
+Dikkat: dört ayrı depo → köprü modülünün **tek kaynağı** olmalı (sürüm ayrışmasın); her aşama kurulumun yeniden derlenmesi demek.
