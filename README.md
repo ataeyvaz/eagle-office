@@ -8,7 +8,7 @@ Belgeleriniz hiçbir sunucuya gönderilmez; telemetri, hesap ve bulut yapay zek�
 | **Sözcük** | Türkçe kelime işlemci (yazım denetimi, sesle yazma, sesli okuma, çeviri) | [ataeyvaz/sozcuk](https://github.com/ataeyvaz/sozcuk) |
 | **Tabcel** | Türkçe hesap tablosu | [ataeyvaz/tabcel](https://github.com/ataeyvaz/tabcel) |
 | **EaglePDF** | Türkçe PDF görüntüleyici ve düzenleyici (OCR, dönüştürme, imza, filigran temizleme…) | [ataeyvaz/eaglepdf](https://github.com/ataeyvaz/eaglepdf) |
-| **EagleViewer** | Türkçe resim görüntüleyici (çok sayfalı TIFF, HEIC, düzenleme, OCR, kayıpsız JPEG) | henüz yayımlanmadı (yerel: `..\EagleViewer`) |
+| **EagleViewer** | Türkçe resim görüntüleyici (çok sayfalı TIFF, HEIC, düzenleme, OCR, kayıpsız JPEG, GIF stüdyosu: resimden ve videodan GIF/WebP/MP4) | henüz yayımlanmadı (yerel: `..\EagleViewer`) |
 
 Sözcük, Tabcel ve EaglePDF bu depoya **git alt modülü** (submodule) olarak bağlıdır: `sozcuk/`, `tabcel/`, `eaglepdf/`. EagleViewer'ın deposu henüz açılmadı; şimdilik masaüstündeki kardeş klasörden (`..\EagleViewer`) derlenir. Her biri kendi deposunda, kendi sürümüyle ve kendi lisansıyla geliştirilir; bu depo yalnızca onları bir araya getirir.
 
