@@ -64,7 +64,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--hizli", action="store_true", help="sıkıştırmasız deneme derlemesi")
     ap.add_argument("--test", action="store_true", help="ayrı AppId ve kayıt anahtarı (/DTEST=1)")
-    ap.add_argument("--suite-surum", default="1.5.1", help="paket (Eagle Office) sürümü")
+    ap.add_argument("--suite-surum", default="1.5.2", help="paket (Eagle Office) sürümü")
     ap.add_argument("--sozcuk-dist")
     ap.add_argument("--tabcel-dist")
     ap.add_argument("--eaglepdf-dist")

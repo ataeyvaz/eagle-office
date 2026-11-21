@@ -7,12 +7,13 @@ her birinin kendi `surec.md`'si vardır. Bu dosya: paket durumu ve **uygulamalar
 ## 1. Neredeyiz
 | Sürüm | İçerik | Durum |
 |---|---|---|
-| **1.5.1** (2026-11-21) | Sözcük 1.5 · Tabcel **0.2.1** · EaglePDF 0.2 · EagleViewer 0.3.1 | ✅ derlendi ve bu bilgisayara kuruldu; kullanıcı arkadaşına test için gönderecek |
+| **1.5.2** (2026-11-21) | Sözcük 1.5 · Tabcel 0.2.1 · EaglePDF 0.2 · EagleViewer **0.3.2** (libtiff ile dev TIFF: tek şeritli G4 arşiv taramaları açılır) | ✅ derlendi ve kuruldu |
+| 1.5.1 | Tabcel 0.2.1 | kullanıcı arkadaşına test için gönderecek |
 | 1.5 | Tabcel 0.2 (şekiller/belirtme çizgileri, kamera resmi, resim yapıştır/değiştir, dikey yazı, zengin metin, üst bilgi, Excel ölçüleri) | yerini 1.5.1 aldı |
 | 1.4.1 | EagleViewer 0.3.1 (dev TIFF önizlemesi) | |
 | 1.4 | EagleViewer 0.3 (GIF stüdyosu) | |
 
-Kurulum dosyası: `dist\EagleOffice-1.5.1-kurulum.exe` (≈ 579 MB). Son commit: `7ed23c6`.
+Kurulum dosyası: `dist\EagleOffice-1.5.2-kurulum.exe` (en güncel). Son commit: `7ed23c6`.
 
 ## 2. Sıradaki işler
 1. **Arkadaş testi (1.5.1):** gelen geri bildirim. Özellikle Tabcel ile GABİM rapor taslağı akışı (kroki değiştir, E:1… kutuları
