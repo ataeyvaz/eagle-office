@@ -19,7 +19,7 @@ Kurulum dosyası: `dist\EagleOffice-1.5.3-kurulum.exe` (en güncel). Eski kurulu
 ## 2. Sıradaki işler
 1. **Arkadaş testi (1.5.1):** gelen geri bildirim. Özellikle Tabcel ile GABİM rapor taslağı akışı (kroki değiştir, E:1… kutuları
    taşı/yazı değiştir, %'li hücrelere giriş, kamera tablosu), Excel'de açınca fark var mı.
-2. **▶ ŞİMDİ: Eagle köprüsü K1→K5 arka arkaya** (kullanıcı kararı 2026-11-24: "hepsini arka arkaya yap ve test et"). Plan §8. Her aşama: test + yerel commit (push yok), sonunda kurulum derle + kur + kurulu programda dene. Ek iş (öneri, §8.4): EaglePDF'in ofis→PDF dönüşümü MS Office yoksa Sözcük/Tabcel'i kullansın.
+2. **▶ ŞİMDİ: K0 (EaglePDF'ten MS Office yolunu kaldır), sonra Eagle köprüsü K1→K5 arka arkaya** (kullanıcı kararı 2026-11-24: "hepsini arka arkaya yap ve test et"). Plan §8. Her aşama: test + yerel commit (push yok), sonunda kurulum derle + kur + kurulu programda dene. Ek iş (öneri, §8.4): EaglePDF'in ofis→PDF dönüşümü MS Office yoksa Sözcük/Tabcel'i kullansın.
 3. Tabcel: tam test paketi (≈5300) makine boşken (`araclar\test_parcali.py`); bellek yüzünden hiç koşturulamadı.
 
 ## 3. Çalışma sistemi
@@ -35,6 +35,7 @@ Kurulum dosyası: `dist\EagleOffice-1.5.3-kurulum.exe` (en güncel). Eski kurulu
 - 2026-11-21: Tabcel 0.2 → 0.2.1 ve paket 1.5.1 (Excel otomatik yüzde girişi, canlı kamera resmi).
 - 2026-11-21: Uygulamalar arası çağırma ("Eagle köprüsü") yapılacak; ayrıntı §8; başlangıç daha sonra.
 - 2026-11-24: Eagle köprüsü K1–K5 arka arkaya yapılacak (kullanıcı). Eski kurulum dosyaları silindi, yalnız 1.5.3 kaldı.
+- 2026-11-24: **Microsoft Office bağımlılığı kesinlikle istenmiyor** (kullanıcı). EaglePDF `core/ofis.py` MS Word/Excel yolu kaldırılacak → köprüden önce **K0** olarak yapılır. (Şu an zorunlu bağımlılık değil: Office yoksa yerleşik dönüştürücüye düşüyor; ama Office varsa onu kullanıyor.) LibreOffice yolunun kalıp kalmayacağı kullanıcıya sorulacak.
 
 ## 5. Açık sorular / bekleyenler
 - Sözcük'ün kayıt defterinde sürüm satırı yok (eski bağımsız kurulumdan) → akıllı kurulum "durum 3 = bilinmiyor" sayıp
