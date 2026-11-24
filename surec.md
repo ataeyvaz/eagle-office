@@ -7,19 +7,20 @@ her birinin kendi `surec.md`'si vardır. Bu dosya: paket durumu ve **uygulamalar
 ## 1. Neredeyiz
 | Sürüm | İçerik | Durum |
 |---|---|---|
-| **1.5.3** (2026-11-24) | EagleViewer **0.3.3**: dev resimde yakınlaşınca tam çözünürlük, parçayı tam çözünürlükte kaydet, A4 sayfa görünümü (dikey/yatay, PDF/TIFF kaydı) | ✅ derlendi ve kuruldu; kurulu programda denendi |
+| **1.6** (2026-11-24) | **Eagle köprüsü K1–K5** + K0 (Office/LibreOffice yok): Sözcük 1.6 · Tabcel 0.3 · EaglePDF 0.3 · EagleViewer 0.4 | ✅ derlendi ve kuruldu; kurulu programlarda uçtan uca denendi (aşağıda) |
+| 1.5.3 (2026-11-24) | EagleViewer **0.3.3**: dev resimde yakınlaşınca tam çözünürlük, parçayı tam çözünürlükte kaydet, A4 sayfa görünümü (dikey/yatay, PDF/TIFF kaydı) | ✅ derlendi ve kuruldu; kurulu programda denendi |
 | 1.5.2 (2026-11-21) | Sözcük 1.5 · Tabcel 0.2.1 · EaglePDF 0.2 · EagleViewer **0.3.2** (libtiff ile dev TIFF: tek şeritli G4 arşiv taramaları açılır) | yerini 1.5.3 aldı |
 | 1.5.1 | Tabcel 0.2.1 | kullanıcı arkadaşına test için gönderecek |
 | 1.5 | Tabcel 0.2 (şekiller/belirtme çizgileri, kamera resmi, resim yapıştır/değiştir, dikey yazı, zengin metin, üst bilgi, Excel ölçüleri) | yerini 1.5.1 aldı |
 | 1.4.1 | EagleViewer 0.3.1 (dev TIFF önizlemesi) | |
 | 1.4 | EagleViewer 0.3 (GIF stüdyosu) | |
 
-Kurulum dosyası: `dist\EagleOffice-1.5.3-kurulum.exe` (en güncel). Eski kurulum dosyaları (1.2–1.5.2) 2026-11-24'te kullanıcı onayıyla silindi (~4,3 GB); gerekirse commit'lerinden yeniden derlenir. Son commit: `7ed23c6`.
+Kurulum dosyası: `dist\EagleOffice-1.6-kurulum.exe` (en güncel, 587 MB; 1.5.3 dosyası da duruyor — silinmesi kullanıcı onayıyla). Eski kurulum dosyaları (1.2–1.5.2) 2026-11-24'te kullanıcı onayıyla silindi (~4,3 GB); gerekirse commit'lerinden yeniden derlenir. Son commit: `7ed23c6`.
 
 ## 2. Sıradaki işler
 1. **Arkadaş testi (1.5.1):** gelen geri bildirim. Özellikle Tabcel ile GABİM rapor taslağı akışı (kroki değiştir, E:1… kutuları
    taşı/yazı değiştir, %'li hücrelere giriş, kamera tablosu), Excel'de açınca fark var mı.
-2. **K0 ✅ + Eagle köprüsü K1–K5 ✅ kod + test (2026-11-24)** (§8.5). Sırada: kurulum 1.6 derle + kur + kurulu programlarda uçtan uca dene (kullanıcı kararı 2026-11-24: "hepsini arka arkaya yap ve test et"). Plan §8. Her aşama: test + yerel commit (push yok), sonunda kurulum derle + kur + kurulu programda dene. Ek iş (öneri, §8.4): EaglePDF'in ofis→PDF dönüşümü MS Office yoksa Sözcük/Tabcel'i kullansın.
+2. **K0 ✅ + Eagle köprüsü K1–K5 ✅ (2026-11-24), 1.6 kuruldu** (§8.5). Kalan: (a) kullanıcının elle denemesi — özellikle K1 (Tabcel resim → EagleViewer'da Düzenle → Kaydet → Tabcel'de güncellenir; otomatik testte var, kurulu programda elle denenmedi); (b) Tabcel tam paketinin 4–6. parçaları (bellek yetmedi, sistem durdurdu; 1–3. parçalar: 3744 test, köprü kaynaklı 2 hata bulunup düzeltildi); (c) bir sonraki derlemede köprü iletisi düzeltmesi ("kaynak: X", commit'li, 1.6 paketinde yok). (kullanıcı kararı 2026-11-24: "hepsini arka arkaya yap ve test et"). Plan §8. Her aşama: test + yerel commit (push yok), sonunda kurulum derle + kur + kurulu programda dene. Ek iş (öneri, §8.4): EaglePDF'in ofis→PDF dönüşümü MS Office yoksa Sözcük/Tabcel'i kullansın.
 3. Tabcel: tam test paketi (≈5300) makine boşken (`araclar\test_parcali.py`); bellek yüzünden hiç koşturulamadı.
 
 ## 3. Çalışma sistemi
@@ -109,3 +110,5 @@ köprüyle çağrılsın.
 - K1 Tabcel resim → EagleViewer'da Düzenle (yoklamalı dosya izleme, TEK geri al) · K2 EagleViewer → Tabcel/Sözcük'e Gönder (+ EaglePDF sayfayı resim olarak gönder) · K3 Tabcel/Sözcük → PDF Olarak EaglePDF'te Aç · K4 Tabcel seçimi → Sözcük (HTML tablo) · K5 Ctrl+Shift+P komut çubuğu (dört uygulamada; pencerenin tüm QAction'ları + "Eagle Office ›" komutları, Türkçe harf duyarsız arama).
 - Sürümler: Sözcük 1.6, Tabcel 0.3, EaglePDF 0.3, EagleViewer 0.4. **Paketleme tuzağı:** Sözcük/Tabcel `.spec` QtNetwork'ü dışlıyordu → çıkarıldı (köprü yerel kanalı için şart).
 - EaglePDF'te köprü sunucusu yok ("PDF'i aç" komut satırı + tek pencere düzeniyle); Sözcük'te görsel → EagleViewer'da düzenleme yok (istenirse sonraki iş).
+- **Kurulu 1.6 ile uçtan uca (2026-11-24):** kurulu EaglePDF öz sınama 17/17 ("Word/Excel → PDF: Sözcük, Tabcel" paket düzeninden bulundu); Word → PDF kurulu Sözcük ile 3,7 sn, Excel → PDF kurulu Tabcel ile 4,1 sn (formül değeri doğru); köprü: kapalı Tabcel'e resim 2,5 sn, kapalı Sözcük'e tablo 2,7 sn (başlatıp bekledi), açık Sözcük'e resim 0,1 sn — ekran görüntüsüyle doğrulandı.
+- Derleme: EagleViewer öz sınama 13/13 (289 MB), EaglePDF 17/17 (344 MB); Sözcük/Tabcel `.spec`'te QtNetwork artık dışlanmıyor (Qt6Network.dll pakette).
