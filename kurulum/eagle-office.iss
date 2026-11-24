@@ -11,7 +11,7 @@
 
 #define SuiteName "Eagle Office"
 #ifndef SuiteVersion
-  #define SuiteVersion "1.5.2"
+  #define SuiteVersion "1.5.3"
 #endif
 #ifndef SozcukVersion
   #define SozcukVersion "1.5"
