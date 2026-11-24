@@ -14,12 +14,12 @@ her birinin kendi `surec.md`'si vardır. Bu dosya: paket durumu ve **uygulamalar
 | 1.4.1 | EagleViewer 0.3.1 (dev TIFF önizlemesi) | |
 | 1.4 | EagleViewer 0.3 (GIF stüdyosu) | |
 
-Kurulum dosyası: `dist\EagleOffice-1.5.3-kurulum.exe` (en güncel). Son commit: `7ed23c6`.
+Kurulum dosyası: `dist\EagleOffice-1.5.3-kurulum.exe` (en güncel). Eski kurulum dosyaları (1.2–1.5.2) 2026-11-24'te kullanıcı onayıyla silindi (~4,3 GB); gerekirse commit'lerinden yeniden derlenir. Son commit: `7ed23c6`.
 
 ## 2. Sıradaki işler
 1. **Arkadaş testi (1.5.1):** gelen geri bildirim. Özellikle Tabcel ile GABİM rapor taslağı akışı (kroki değiştir, E:1… kutuları
    taşı/yazı değiştir, %'li hücrelere giriş, kamera tablosu), Excel'de açınca fark var mı.
-2. **Eagle köprüsü (uygulamalar arası çağırma) — §8'deki öneri;** kullanıcı: "not et, daha sonra başlarız" (2026-11-21).
+2. **▶ ŞİMDİ: Eagle köprüsü K1→K5 arka arkaya** (kullanıcı kararı 2026-11-24: "hepsini arka arkaya yap ve test et"). Plan §8. Her aşama: test + yerel commit (push yok), sonunda kurulum derle + kur + kurulu programda dene. Ek iş (öneri, §8.4): EaglePDF'in ofis→PDF dönüşümü MS Office yoksa Sözcük/Tabcel'i kullansın.
 3. Tabcel: tam test paketi (≈5300) makine boşken (`araclar\test_parcali.py`); bellek yüzünden hiç koşturulamadı.
 
 ## 3. Çalışma sistemi
@@ -34,6 +34,7 @@ Kurulum dosyası: `dist\EagleOffice-1.5.3-kurulum.exe` (en güncel). Son commit:
 ## 4. Kararlar (tarihli)
 - 2026-11-21: Tabcel 0.2 → 0.2.1 ve paket 1.5.1 (Excel otomatik yüzde girişi, canlı kamera resmi).
 - 2026-11-21: Uygulamalar arası çağırma ("Eagle köprüsü") yapılacak; ayrıntı §8; başlangıç daha sonra.
+- 2026-11-24: Eagle köprüsü K1–K5 arka arkaya yapılacak (kullanıcı). Eski kurulum dosyaları silindi, yalnız 1.5.3 kaldı.
 
 ## 5. Açık sorular / bekleyenler
 - Sözcük'ün kayıt defterinde sürüm satırı yok (eski bağımsız kurulumdan) → akıllı kurulum "durum 3 = bilinmiyor" sayıp
@@ -91,3 +92,8 @@ gömülü nesneyi kaynak programında düzenleme). **Her şey yerel; ağ/bulut y
 | K5 | Ortak komut çubuğu (Ctrl+Shift+P) | Her şey hazır olunca tek yerden çağırma |
 
 Dikkat: dört ayrı depo → köprü modülünün **tek kaynağı** olmalı (sürüm ayrışmasın); her aşama kurulumun yeniden derlenmesi demek.
+
+### 8.4 Ek öneri: ofis → PDF'te Microsoft Office bağımlılığı
+EaglePDF `core/ofis.py` Word/Excel belgesini PDF'e çevirirken PowerShell ile **WINWORD.EXE / EXCEL.EXE** kullanıyor; MS Office
+olmayan bilgisayarda (ör. kullanıcının arkadaşı) çalışmaz. Köprü hazır olunca: Office yoksa Sözcük/Tabcel'in "PDF olarak dışa aktar"ı
+köprüyle çağrılsın.
