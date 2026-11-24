@@ -19,7 +19,7 @@ Kurulum dosyası: `dist\EagleOffice-1.5.3-kurulum.exe` (en güncel). Eski kurulu
 ## 2. Sıradaki işler
 1. **Arkadaş testi (1.5.1):** gelen geri bildirim. Özellikle Tabcel ile GABİM rapor taslağı akışı (kroki değiştir, E:1… kutuları
    taşı/yazı değiştir, %'li hücrelere giriş, kamera tablosu), Excel'de açınca fark var mı.
-2. **K0 ✅ kod + test (2026-11-24), commit bekliyor** (aşağıda §4). **▶ Sırada: K0 commit'leri (kullanıcı onayı) → Eagle köprüsü K1→K5 arka arkaya** (kullanıcı kararı 2026-11-24: "hepsini arka arkaya yap ve test et"). Plan §8. Her aşama: test + yerel commit (push yok), sonunda kurulum derle + kur + kurulu programda dene. Ek iş (öneri, §8.4): EaglePDF'in ofis→PDF dönüşümü MS Office yoksa Sözcük/Tabcel'i kullansın.
+2. **K0 ✅ + Eagle köprüsü K1–K5 ✅ kod + test (2026-11-24)** (§8.5). Sırada: kurulum 1.6 derle + kur + kurulu programlarda uçtan uca dene (kullanıcı kararı 2026-11-24: "hepsini arka arkaya yap ve test et"). Plan §8. Her aşama: test + yerel commit (push yok), sonunda kurulum derle + kur + kurulu programda dene. Ek iş (öneri, §8.4): EaglePDF'in ofis→PDF dönüşümü MS Office yoksa Sözcük/Tabcel'i kullansın.
 3. Tabcel: tam test paketi (≈5300) makine boşken (`araclar\test_parcali.py`); bellek yüzünden hiç koşturulamadı.
 
 ## 3. Çalışma sistemi
@@ -100,3 +100,12 @@ Dikkat: dört ayrı depo → köprü modülünün **tek kaynağı** olmalı (sü
 EaglePDF `core/ofis.py` Word/Excel belgesini PDF'e çevirirken PowerShell ile **WINWORD.EXE / EXCEL.EXE** kullanıyor; MS Office
 olmayan bilgisayarda (ör. kullanıcının arkadaşı) çalışmaz. Köprü hazır olunca: Office yoksa Sözcük/Tabcel'in "PDF olarak dışa aktar"ı
 köprüyle çağrılsın.
+
+### 8.5 Yapılan (2026-11-24) — Eagle köprüsü K1–K5
+- **Tek kaynak:** `kopru/eagle_kopru.py` (sürüm `KOPRU_SURUMU = "1.0"`); kopyalar `sozcuk/sozcuk/`, `tabcel/tabcel/ui/`, `EaglePDF/eaglepdf/ui/`, `EagleViewer/eagleviewer/ui/` altında `eagle_kopru.py`. Değişiklik yalnızca kaynakta → `python kopru\esitle.py` (yazar) / `--denetle` (fark → çıkış 1). Test: `tests/test_kopru.py` (13; gerçek yerel kanal, kapalı uygulamayı başlatıp bekleme dahil) — `..\EagleViewer\.venv\Scripts\python -m pytest tests	est_kopru.py`.
+- **Bulma:** `EAGLE_<AD>` ortam değişkeni → paket düzeni (`{app}\<Uygulama>\<exe>`, kardeş klasör) → kayıt defteri "Birlikte aç" (`Software\Classes\Applications\<exe>`). Kurulum betiği değişmedi.
+- **Kanal:** `EagleKopru-<Uygulama>-<kullanıcı>` (QLocalServer, UserAccessOption, QLockFile ile tek dinleyici). Mesaj tek satır JSON `{komut: ac|ekle|durum, tur, dosya, kaynak, dosya_adi}` → yanıt `{tamam, ileti}`. Yol mutlak + var + ≤200 MB olmalı. Kapalı uygulama `DETACHED_PROCESS` ile başlatılır, kanal 45 sn beklenir (arayüz donmaz, QTimer).
+- **Geçici dosyalar:** `%TEMP%\EagleKopru\<12 hex>\<ad>`; 2 günden eskiler açılışta silinir.
+- K1 Tabcel resim → EagleViewer'da Düzenle (yoklamalı dosya izleme, TEK geri al) · K2 EagleViewer → Tabcel/Sözcük'e Gönder (+ EaglePDF sayfayı resim olarak gönder) · K3 Tabcel/Sözcük → PDF Olarak EaglePDF'te Aç · K4 Tabcel seçimi → Sözcük (HTML tablo) · K5 Ctrl+Shift+P komut çubuğu (dört uygulamada; pencerenin tüm QAction'ları + "Eagle Office ›" komutları, Türkçe harf duyarsız arama).
+- Sürümler: Sözcük 1.6, Tabcel 0.3, EaglePDF 0.3, EagleViewer 0.4. **Paketleme tuzağı:** Sözcük/Tabcel `.spec` QtNetwork'ü dışlıyordu → çıkarıldı (köprü yerel kanalı için şart).
+- EaglePDF'te köprü sunucusu yok ("PDF'i aç" komut satırı + tek pencere düzeniyle); Sözcük'te görsel → EagleViewer'da düzenleme yok (istenirse sonraki iş).
