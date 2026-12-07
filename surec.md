@@ -24,8 +24,8 @@ Kurulum dosyası: `dist\EagleOffice-1.6-kurulum.exe` (en güncel, 587 MB; 1.5.3 
 3. Tabcel: tam test paketi (≈5300) makine boşken (`araclar\test_parcali.py`); bellek yüzünden hiç koşturulamadı.
 
 ## 3. Çalışma sistemi
-1. Uygulamada değişiklik → kendi deposunda test + commit (kullanıcı onaylı işlerde her adımda yerel commit; **push yok**,
-   GitHub hesabı askıda).
+1. Uygulamada değişiklik → kendi deposunda test + commit (kullanıcı onaylı işlerde her adımda yerel commit; push kullanıcı onayıyla, seyrek —
+   GitHub hesabı 2026-12-07'de yeniden açıldı, bekleyen her şey o gün gönderildi).
 2. Uygulamanın `__version__`'ı yükseltilir (akıllı kurulum yalnız sürümü eski olanı günceller).
 3. Uygulama PyInstaller ile derlenir (Tabcel: `.venv\Scripts\python -m PyInstaller tabcel.spec --noconfirm`).
 4. Alt modül yerel depodan güncellenir: `cd tabcel && git fetch <yerel depo> main && git checkout FETCH_HEAD`.
