@@ -112,3 +112,9 @@ köprüyle çağrılsın.
 - EaglePDF'te köprü sunucusu yok ("PDF'i aç" komut satırı + tek pencere düzeniyle); Sözcük'te görsel → EagleViewer'da düzenleme yok (istenirse sonraki iş).
 - **Kurulu 1.6 ile uçtan uca (2026-11-24):** kurulu EaglePDF öz sınama 17/17 ("Word/Excel → PDF: Sözcük, Tabcel" paket düzeninden bulundu); Word → PDF kurulu Sözcük ile 3,7 sn, Excel → PDF kurulu Tabcel ile 4,1 sn (formül değeri doğru); köprü: kapalı Tabcel'e resim 2,5 sn, kapalı Sözcük'e tablo 2,7 sn (başlatıp bekledi), açık Sözcük'e resim 0,1 sn — ekran görüntüsüyle doğrulandı.
 - Derleme: EagleViewer öz sınama 13/13 (289 MB), EaglePDF 17/17 (344 MB); Sözcük/Tabcel `.spec`'te QtNetwork artık dışlanmıyor (Qt6Network.dll pakette).
+
+## [2026-12-24] — Ortak modüller: harf_kurallari.py, baski_onizleme.py (Eagle Office 1.7 için)
+- `kopru/harf_kurallari.py` (saf Python): büyük/küçük harf kipleri (Cümle düzeni, küçük, BÜYÜK, Her Sözcük, bÜYÜK/kÜÇÜK değiştir), Türkçe i/İ ı/I, uzunluk korur; cümle başı algılama (kısaltma listesi, sıra sayısı, üç nokta "belirsiz"). Hedefler: Sözcük `sozcuk/`, Tabcel `tabcel/`, EaglePDF `eaglepdf/core/`.
+- `kopru/baski_onizleme.py` (Qt): Türkçe baskı önizleme (QPrintPreviewWidget üstünde; Qt'nin hazır penceresinin çevirisi yok). Hedefler: Tabcel `tabcel/ui/`, EaglePDF `eaglepdf/ui/`. Sözcük'ün kendi önizlemesi var (`sozcuk/baski_onizleme.py`, sayfa çizimi `Editor.page_renderer`).
+- `kopru/esitle.py` artık üç kaynağı eşitler/denetler (`TUMU`).
+- Sürümler: Sözcük 1.7, Tabcel 0.4, EaglePDF 0.4, EagleViewer 0.4 (değişmedi) → paket **1.7**.
