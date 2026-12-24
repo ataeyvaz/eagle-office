@@ -7,7 +7,8 @@ her birinin kendi `surec.md`'si vardır. Bu dosya: paket durumu ve **uygulamalar
 ## 1. Neredeyiz
 | Sürüm | İçerik | Durum |
 |---|---|---|
-| **1.6** (2026-11-24) | **Eagle köprüsü K1–K5** + K0 (Office/LibreOffice yok): Sözcük 1.6 · Tabcel 0.3 · EaglePDF 0.3 · EagleViewer 0.4 | ✅ derlendi ve kuruldu; kurulu programlarda uçtan uca denendi (aşağıda) |
+| **1.7** (2026-12-24) | **Baskı önizleme + büyük/küçük harf düzeni**: Sözcük 1.7 · Tabcel 0.4 · EaglePDF 0.4 · EagleViewer 0.4 (ortak `harf_kurallari.py`, `baski_onizleme.py`) | ✅ derlendi (ISCC 11,7 dk) ve kuruldu (sessiz, `/COMPONENTS=` ile, 217 sn, çıkış 0); kurulu üç program açıldı; yeni özellikler gerçek ekranda elle denenmedi |
+| 1.6 (2026-11-24) | **Eagle köprüsü K1–K5** + K0 (Office/LibreOffice yok): Sözcük 1.6 · Tabcel 0.3 · EaglePDF 0.3 · EagleViewer 0.4 | ✅ derlendi ve kuruldu; kurulu programlarda uçtan uca denendi (aşağıda) |
 | 1.5.3 (2026-11-24) | EagleViewer **0.3.3**: dev resimde yakınlaşınca tam çözünürlük, parçayı tam çözünürlükte kaydet, A4 sayfa görünümü (dikey/yatay, PDF/TIFF kaydı) | ✅ derlendi ve kuruldu; kurulu programda denendi |
 | 1.5.2 (2026-11-21) | Sözcük 1.5 · Tabcel 0.2.1 · EaglePDF 0.2 · EagleViewer **0.3.2** (libtiff ile dev TIFF: tek şeritli G4 arşiv taramaları açılır) | yerini 1.5.3 aldı |
 | 1.5.1 | Tabcel 0.2.1 | kullanıcı arkadaşına test için gönderecek |
@@ -15,7 +16,7 @@ her birinin kendi `surec.md`'si vardır. Bu dosya: paket durumu ve **uygulamalar
 | 1.4.1 | EagleViewer 0.3.1 (dev TIFF önizlemesi) | |
 | 1.4 | EagleViewer 0.3 (GIF stüdyosu) | |
 
-Kurulum dosyası: `dist\EagleOffice-1.6-kurulum.exe` (en güncel, 587 MB; 1.5.3 dosyası da duruyor — silinmesi kullanıcı onayıyla). Eski kurulum dosyaları (1.2–1.5.2) 2026-11-24'te kullanıcı onayıyla silindi (~4,3 GB); gerekirse commit'lerinden yeniden derlenir. Son commit: `7ed23c6`.
+Kurulum dosyası: `dist\EagleOffice-1.7-kurulum.exe` (en güncel, 587 MB; 1.6 ve 1.5.3 dosyaları da duruyor — silinmeleri kullanıcı onayıyla). Eski kurulum dosyaları (1.2–1.5.2) 2026-11-24'te kullanıcı onayıyla silindi (~4,3 GB); gerekirse commit'lerinden yeniden derlenir. Son commit: `7ed23c6`.
 
 ## 2. Sıradaki işler
 1. **Arkadaş testi (1.5.1):** gelen geri bildirim. Özellikle Tabcel ile GABİM rapor taslağı akışı (kroki değiştir, E:1… kutuları
