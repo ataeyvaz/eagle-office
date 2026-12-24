@@ -16,7 +16,7 @@ her birinin kendi `surec.md`'si vardır. Bu dosya: paket durumu ve **uygulamalar
 | 1.4.1 | EagleViewer 0.3.1 (dev TIFF önizlemesi) | |
 | 1.4 | EagleViewer 0.3 (GIF stüdyosu) | |
 
-Kurulum dosyası: `dist\EagleOffice-1.7-kurulum.exe` (en güncel, 587 MB; 1.6 ve 1.5.3 dosyaları da duruyor — silinmeleri kullanıcı onayıyla). Eski kurulum dosyaları (1.2–1.5.2) 2026-11-24'te kullanıcı onayıyla silindi (~4,3 GB); gerekirse commit'lerinden yeniden derlenir. Son commit: `7ed23c6`.
+Kurulum dosyası: `dist\EagleOffice-1.7-kurulum.exe` (587 MB; 1.6 ve 1.5.3 kurulum dosyaları 2026-12-24'te kullanıcı onayıyla silindi, ~1,1 GB). Eski kurulum dosyaları (1.2–1.5.2) 2026-11-24'te kullanıcı onayıyla silindi (~4,3 GB); gerekirse commit'lerinden yeniden derlenir. Son commit: `7ed23c6`.
 
 ## 2. Sıradaki işler
 1. **Arkadaş testi (1.5.1):** gelen geri bildirim. Özellikle Tabcel ile GABİM rapor taslağı akışı (kroki değiştir, E:1… kutuları
