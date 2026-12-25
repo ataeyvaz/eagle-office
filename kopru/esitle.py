@@ -1,6 +1,7 @@
 """Ortak tek kaynakları uygulamalara kopyalar ya da kopyaların aynı olduğunu denetler:
 `eagle_kopru.py` (Eagle köprüsü, dört uygulama), `harf_kurallari.py` (büyük/küçük harf düzeni; Sözcük, Tabcel,
-EaglePDF) ve `baski_onizleme.py` (Türkçe baskı önizleme; Tabcel, EaglePDF).
+EaglePDF), `baski_onizleme.py` (Türkçe baskı önizleme; Tabcel, EaglePDF) ve `sayfa_duzeni_cubugu.py` (önizlemedeki
+Sayfa Yapısı çubuğu; Sözcük, Tabcel, EaglePDF).
 
     python kopru\\esitle.py            # kopyala (değişen kopyaları yazar)
     python kopru\\esitle.py --denetle  # yalnızca denetle; fark varsa çıkış kodu 1
@@ -32,7 +33,14 @@ ONIZLEME_HEDEFLER = {
     "Tabcel": MASAUSTU / "tabcel" / "tabcel" / "ui" / "baski_onizleme.py",
     "EaglePDF": MASAUSTU / "EaglePDF" / "eaglepdf" / "ui" / "baski_onizleme.py",
 }
-TUMU = [(KAYNAK, HEDEFLER), (HARF_KAYNAK, HARF_HEDEFLER), (ONIZLEME_KAYNAK, ONIZLEME_HEDEFLER)]
+DUZEN_KAYNAK = KOPRU / "sayfa_duzeni_cubugu.py"
+DUZEN_HEDEFLER = {
+    "Sözcük": MASAUSTU / "sozcuk" / "sozcuk" / "sayfa_duzeni_cubugu.py",
+    "Tabcel": MASAUSTU / "tabcel" / "tabcel" / "ui" / "sayfa_duzeni_cubugu.py",
+    "EaglePDF": MASAUSTU / "EaglePDF" / "eaglepdf" / "ui" / "sayfa_duzeni_cubugu.py",
+}
+TUMU = [(KAYNAK, HEDEFLER), (HARF_KAYNAK, HARF_HEDEFLER), (ONIZLEME_KAYNAK, ONIZLEME_HEDEFLER),
+        (DUZEN_KAYNAK, DUZEN_HEDEFLER)]
 
 
 def main(argv: list[str]) -> int:

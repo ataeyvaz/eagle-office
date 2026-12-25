@@ -119,3 +119,7 @@ köprüyle çağrılsın.
 - `kopru/baski_onizleme.py` (Qt): Türkçe baskı önizleme (QPrintPreviewWidget üstünde; Qt'nin hazır penceresinin çevirisi yok). Hedefler: Tabcel `tabcel/ui/`, EaglePDF `eaglepdf/ui/`. Sözcük'ün kendi önizlemesi var (`sozcuk/baski_onizleme.py`, sayfa çizimi `Editor.page_renderer`).
 - `kopru/esitle.py` artık üç kaynağı eşitler/denetler (`TUMU`).
 - Sürümler: Sözcük 1.7, Tabcel 0.4, EaglePDF 0.4, EagleViewer 0.4 (değişmedi) → paket **1.7**.
+
+## [2026-12-25] — Ortak sayfa_duzeni_cubugu.py (önizlemeden sayfa yapısı)
+- Ortak tek kaynak `eagle-office/kopru/sayfa_duzeni_cubugu.py` (SayfaDuzeniCubugu; düzen nesnesi: secenekler, durum(), uygula(ad, anahtar), isteğe bağlı pencere_ac(), tasma()); **kopyada değişiklik yapma**, `esitle.py` ile eşitle. Hedefler: Sözcük `sozcuk/`, Tabcel `tabcel/ui/`, EaglePDF `eaglepdf/ui/`. `baski_onizleme.py` `duzen=` parametresi aldı.
+- Henüz derlenmedi/kurulmadı (kurulu sürüm 1.7). Derlemede: Sözcük 1.7.1, Tabcel 0.4.1, EaglePDF 0.4.1, paket 1.7.1 önerisi.
