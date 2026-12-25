@@ -127,3 +127,7 @@ köprüyle çağrılsın.
 
 ## [2026-12-25] — Ortak son_belgeler.py (son kullanılan belgeler, dört uygulama)
 - Ortak tek kaynak `eagle-office/kopru/son_belgeler.py` (SonBelgeler + AyarDeposu/JsonDeposu, `menu_kur`, SonBelgelerPenceresi); **kopyada değişiklik yapma**, `esitle.py` ile eşitle. Liste 25 (menüde 10), ★ sabitlenenler ayrı anahtarda (`sabit_dosyalar`), listeden düşmez. Menü yalnız açılırken dolar (şerit/katalog taraması geçici öğeleri görmesin). Hedefler: Sözcük `sozcuk/`, Tabcel/EaglePDF/EagleViewer `ui/`. Test: `tests/test_son_belgeler.py` (4).
+- 2026-12-25: dört depo GitHub'a gönderildi (EagleViewer'ın uzak deposu yok, yalnız yerel). Derleme bekletiliyor: sonraki sürümde (1.8) birkaç özellik toplanacak.
+
+## [2026-12-25] — Plan: Sesli komut (Sözcük'ten başlıyor)
+- **Karar (kullanıcı):** önce Sözcük'te; başarılı olursa komut eşleme katmanı `kopru/` altına ortak modül olarak taşınıp Tabcel ve EaglePDF'e yayılacak. Ayrıntılı plan: `sozcuk/surec.md` → "Plan: Sesli komut".
