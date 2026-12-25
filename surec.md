@@ -124,3 +124,6 @@ köprüyle çağrılsın.
 ## [2026-12-25] — Ortak sayfa_duzeni_cubugu.py (önizlemeden sayfa yapısı)
 - Ortak tek kaynak `eagle-office/kopru/sayfa_duzeni_cubugu.py` (SayfaDuzeniCubugu; düzen nesnesi: secenekler, durum(), uygula(ad, anahtar), isteğe bağlı pencere_ac(), tasma()); **kopyada değişiklik yapma**, `esitle.py` ile eşitle. Hedefler: Sözcük `sozcuk/`, Tabcel `tabcel/ui/`, EaglePDF `eaglepdf/ui/`. `baski_onizleme.py` `duzen=` parametresi aldı.
 - 1.7.1 olarak derlendi, kuruldu, push'landı ve GitHub Release v1.7.1 açıldı (2026-12-25, kullanıcı onayıyla).
+
+## [2026-12-25] — Ortak son_belgeler.py (son kullanılan belgeler, dört uygulama)
+- Ortak tek kaynak `eagle-office/kopru/son_belgeler.py` (SonBelgeler + AyarDeposu/JsonDeposu, `menu_kur`, SonBelgelerPenceresi); **kopyada değişiklik yapma**, `esitle.py` ile eşitle. Liste 25 (menüde 10), ★ sabitlenenler ayrı anahtarda (`sabit_dosyalar`), listeden düşmez. Menü yalnız açılırken dolar (şerit/katalog taraması geçici öğeleri görmesin). Hedefler: Sözcük `sozcuk/`, Tabcel/EaglePDF/EagleViewer `ui/`. Test: `tests/test_son_belgeler.py` (4).
